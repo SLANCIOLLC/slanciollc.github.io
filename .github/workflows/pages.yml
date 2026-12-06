@@ -1,0 +1,34 @@
+name: Publish Pages under /molini-demos/
+# Serves this repository at https://slanciollc.github.io/molini-demos/ so the
+# demo loaders keep their original addresses after the move to the organization.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: pages
+  cancel-in-progress: false
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Stage files under molini-demos/
+        run: |
+          mkdir -p "$RUNNER_TEMP/site/molini-demos"
+          rsync -a --exclude '.git' --exclude '.github' ./ "$RUNNER_TEMP/site/molini-demos/"
+          touch "$RUNNER_TEMP/site/.nojekyll"
+          find "$RUNNER_TEMP/site" -type f | wc -l
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: ${{ runner.temp }}/site
+      - id: deployment
+        uses: actions/deploy-pages@v4
