@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Flying Fox Vineyard: Demo</title>
+<meta name="description" content="A private demo of the Flying Fox Vineyard virtual concierge, prepared by Molini Studio.">
+<link rel="icon" href="https://slanciollc.github.io/molini-demos/molini-monogram.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Brand values from the Stage 3 Brand Extraction (flyingfoxvineyard.com computed styles and logo pixels, read 2026-12-11).
+   Ground #FFFFFF, text #232324, headings #333333, muted #50505A, buttons #272727, footer #3C342F.
+   Logo accents: coral #F04D41 and tan #A38B68 used as graphics only (3.59:1 and 3.26:1 on white, pass 3:1 for non-text);
+   plum #5C3449 used for small labels (10.28:1 on white). Jost stands in for the client's licensed Futura PT. */
+:root{
+  --ground:#FFFFFF; --ink:#232324; --heading:#333333; --muted:#50505A; --button:#272727; --night:#3C342F;
+  --hairline:#DDDDDD; --coral:#F04D41; --plum:#5C3449; --tan:#A38B68;
+  --sans:"Jost","Futura PT","Futura","Century Gothic","Trebuchet MS",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{background:var(--ground);color:var(--ink);font:400 16px/1.5 var(--sans)}
+a{color:var(--plum)}
+.gsl{position:fixed;inset:0;display:flex;flex-direction:column;background:var(--ground)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 40px;border-bottom:1px solid var(--hairline);flex:0 0 auto;position:relative}
+.top::after{content:"";position:absolute;left:0;bottom:-1px;width:96px;height:3px;background:var(--coral)}
+.brand{display:flex;align-items:center;text-decoration:none}
+.brand img{height:48px;width:auto;display:block}
+.tag{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--heading);border:1px solid var(--hairline);padding:6px 12px}
+main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:5fr 7fr}
+.pitch{padding:28px 48px 16px 40px;overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.gsl .pitch > *{margin:0 !important;padding:0 !important}
+.label{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--plum);font-weight:500}
+.gsl .pitch .label{margin-bottom:10px !important}
+h1{font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--heading);font-size:clamp(28px,2.6vw,40px);line-height:1.1}
+.gsl .pitch h1{margin-bottom:12px !important}
+.sub{font-weight:300;font-size:22px;line-height:1.35;color:var(--ink)}
+.gsl .pitch .sub{margin-bottom:16px !important}
+.place{display:none}
+.place img{display:block;width:100%;max-width:640px;height:170px;object-fit:cover}
+.place figcaption{font-size:12px;color:var(--muted);margin-top:4px}
+.gsl .pitch .place{margin-bottom:16px !important}
+p.body{font-size:15px;line-height:1.55;max-width:54ch}
+.gsl .pitch p.body{margin-bottom:16px !important}
+.why{border-top:1px solid var(--hairline);padding-top:14px !important;display:flex;flex-direction:column;gap:8px}
+.why h2{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--plum);font-weight:500}
+.why ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.why li{font-size:14px;line-height:1.5;max-width:58ch}
+.why li strong{font-weight:600}
+.gsl .pitch .facts{margin-top:14px !important;padding-top:12px !important}
+.facts{border-top:1px solid var(--hairline);display:grid;grid-template-columns:1fr 1fr;gap:8px 24px}
+.facts dt{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.facts dd{font-size:15px}
+.panel{background:var(--ground);border-left:1px solid var(--hairline);padding:28px 40px 28px 32px;display:flex;flex-direction:column;gap:12px;min-height:0;position:relative}
+.panel::before{content:"";position:absolute;top:0;left:32px;width:64px;height:3px;background:var(--tan)}
+.panel h2{font-weight:500;font-size:26px;line-height:1.2;color:var(--heading)}
+.panel p.note{font-size:14px;color:var(--muted)}
+#flyingfox-demo{flex:0 0 auto;width:100%;max-width:400px;height:clamp(380px,52vh,560px);margin:0 auto;background:var(--ground);border:1px solid var(--hairline)}
+footer{flex:0 0 auto;background:var(--night);color:#FFFFFF;padding:12px 40px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap}
+footer a{color:#FFFFFF;text-decoration:underline;text-underline-offset:3px}
+footer a:focus-visible{outline:3px solid var(--tan);outline-offset:3px}
+.foot-contact{font-weight:600}
+@media (min-width:821px) and (min-height:1000px){ .place{display:block} }
+@media (min-width:821px) and (max-height:780px){
+  .facts{display:none}
+  .gsl .pitch{overflow-y:auto}
+  .gsl .pitch h1{font-size:28px !important;margin-bottom:10px !important}
+  .gsl .pitch .sub{font-size:18px !important;margin-bottom:12px !important}
+  .gsl .pitch p.body{display:none !important}
+  .gsl .pitch .why li{font-size:13px !important;line-height:1.45 !important}
+  .panel{padding-top:20px;padding-bottom:20px}
+}
+@media (max-width:820px){
+  .gsl{overflow-y:auto;-webkit-overflow-scrolling:touch}
+  .top{padding:10px 16px}
+  .brand img{height:40px}
+  main{grid-template-columns:1fr;flex:none}
+  .pitch{padding:24px 16px 8px;overflow:visible}
+  .place{display:block}
+  .place img{height:200px}
+  .panel{border-left:0;border-top:1px solid var(--hairline);padding:20px 16px 24px;min-height:460px}
+  .panel::before{left:16px}
+  .facts{grid-template-columns:1fr}
+  footer{padding:12px 16px}
+}
+</style>
+</head>
+<body>
+<div class="gsl" id="gsl-root">
+  <header class="top">
+    <a class="brand" href="#" aria-label="Flying Fox Vineyard">
+      <img src="https://images.squarespace-cdn.com/content/v1/58c6bff7cd0f68690f0fe62d/1520900320953-0HRWZ4I4YLKHVWQKFX53/FoxFox.png?format=500w" alt="Flying Fox Vineyard">
+    </a>
+    <span class="tag">Private demo</span>
+  </header>
+
+  <main>
+    <section class="pitch" aria-labelledby="h1">
+      <div class="label">Flying Fox Vineyard, Afton, Virginia</div>
+      <h1 id="h1">Uninhibited Wine Making</h1>
+      <p class="sub">A tasting room in Afton, open 7 days a week, making wines since 2006.</p>
+      <figure class="place">
+        <img src="https://images.squarespace-cdn.com/content/v1/58c6bff7cd0f68690f0fe62d/1740149233127-USZOJHBRGO8919U5GIC8/SeraPetrasPhotography_FlyingFox2023-89.jpg?format=1000w" alt="A pour of Flying Fox Petit Verdot" loading="lazy">
+        <figcaption>Photo: Sera Petras Photography, from flyingfoxvineyard.com</figcaption>
+      </figure>
+      <p class="body">Guests ask the same things before they visit: when you are open, whether they can bring the dog, what is in the vermouth line, how the wine club works. Flying Fox&rsquo;s virtual concierge is built from what your website publishes, is there at any hour, and gives the tasting room phone and email for anything the site does not cover. It supports your team and never replaces anyone on it.</p>
+      <div class="why">
+        <h2>Why it is worth considering</h2>
+        <ul>
+          <li><strong>Answers at any hour.</strong> A guest planning a visit can get the hours, the address and the dog policy at night, not a voicemail.</li>
+          <li><strong>Time back for the tasting room.</strong> Repeat questions are answered online, so your team can stay with the guests in front of them.</li>
+          <li><strong>Built on your published facts.</strong> The concierge&rsquo;s knowledge comes only from flyingfoxvineyard.com, with the tasting room phone and email for anything the site does not publish.</li>
+        </ul>
+      </div>
+      <dl class="facts">
+        <div><dt>Hours</dt><dd>7 days a week, 11:00 a.m. to 5:30 p.m.</dd></div>
+        <div><dt>Tasting room</dt><dd>10368 Critzer Shop Road, Afton, VA 22920</dd></div>
+        <div><dt>Phone</dt><dd>434 361-1692</dd></div>
+        <div><dt>Guests</dt><dd>Dogs and outside food welcome</dd></div>
+      </dl>
+    </section>
+
+    <aside class="panel" aria-labelledby="gs-h2">
+      <div class="label">Your concierge</div>
+      <h2 id="gs-h2">Ask the Flying Fox concierge</h2>
+      <p class="note">Virtual support for the Flying Fox team. Try asking about hours, dogs, the vermouths or the wine club.</p>
+      <div id="flyingfox-demo"></div>
+    </aside>
+  </main>
+
+  <footer>
+    <span class="foot-contact">Brad O&rsquo;Brien, Molini Studio &middot; <a href="tel:+14342600024">(434) 260-0024</a> &middot; <a href="https://molinistudio.com">molinistudio.com</a> &middot; <a href="https://www.linkedin.com/in/bradleyaobrien/">LinkedIn</a></span>
+    <span>Demo prepared by Molini Studio for Flying Fox Vineyard. Inquiries in this demo go to Molini Studio.</span>
+  </footer>
+</div>
+
+<script type="text/javascript">
+  (function(d, t) {
+      var v = d.createElement(t), s = d.getElementsByTagName(t)[0];
+      v.onload = function() {
+        window.voiceflow.chat.load({
+          verify: { projectID: '6b1c36049bc8b51823c4ab92' },
+          url: 'https://general-runtime.voiceflow.com',
+          environmentID: 'main',
+          versionVariant: 'draft',
+          render: {
+            mode: 'embedded',
+            target: document.getElementById('flyingfox-demo')
+          }
+        });
+      }
+      v.src = 'https://cdn.voiceflow.com/widget-next/bundle.mjs'; v.type = 'text/javascript'; s.parentNode.insertBefore(v, s);
+  })(document, 'script');
+</script>
+</body>
+</html>
