@@ -1,0 +1,23 @@
+# OS clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs and temporary files
+*.log
+*.tmp
+*.bak
+
+# Environment and credential files: never commit secrets
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
